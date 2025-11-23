@@ -4,9 +4,10 @@ import { ContentType, MetaPreview } from "stremio-addon-sdk";
 import { CATALOG_PAGE_SIZE } from "@/lib/settings";
 import { searchCinemeta } from "@/lib/cinemeta";
 import { MdlListSubtypeMeta, MdlListSubtype } from "@/lib/config";
+import { fetchViaPlaywright } from "@/lib/mdl/playwright";
 
 async function getSingleCatalogItem(id: string): Promise<MetaPreview> {
-  const res = await fetch(`https://mydramalist.com/v1/titles/${id}`);
+  const res = await fetchViaPlaywright(`https://mydramalist.com/v1/titles/${id}`);
   if (!res.ok) {
     throw new Error(`Failed to fetch: ${res.status}`);
   }
@@ -31,7 +32,7 @@ export async function getCatalogPage(
 ): Promise<MetaPreview[]> {
   const { slug } = MdlListSubtypeMeta[subtype];
 
-  const res = await fetch(`https://mydramalist.com/dramalist/${id}/${slug}`);
+  const res = await fetchViaPlaywright(`https://mydramalist.com/dramalist/${id}/${slug}`);
   if (!res.ok) {
     throw new Error(`Failed to fetch: ${res.status}`);
   }
@@ -60,7 +61,7 @@ export async function getListDetails(
 ): Promise<{ owner: string; title: string; totalItems: number }> {
   const { slug } = MdlListSubtypeMeta[subtype];
 
-  const res = await fetch(`https://mydramalist.com/dramalist/${id}/${slug}`);
+  const res = await fetchViaPlaywright(`https://mydramalist.com/dramalist/${id}/${slug}`);
   if (!res.ok) {
     throw new Error(`Failed to fetch: ${res.status}`);
   }
