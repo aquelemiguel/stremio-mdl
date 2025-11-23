@@ -6,7 +6,8 @@
     "dev": "next dev --turbopack",
     "build": "next build --turbopack",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "postinstall": "playwright install --with-deps chromium"
   },
   "dependencies": {
     "@radix-ui/react-select": "^2.2.6",
@@ -16,6 +17,7 @@
     "lucide-react": "^0.544.0",
     "lz-string": "^1.5.0",
     "next": "15.5.3",
+    "playwright": "^1.48.2",
     "react": "19.1.0",
     "react-dom": "19.1.0",
     "stremio-addon-sdk": "^1.6.10"

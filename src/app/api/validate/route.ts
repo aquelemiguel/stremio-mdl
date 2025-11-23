@@ -2,6 +2,8 @@ import { NextRequest, NextResponse } from "next/server";
 import { getSimpleListMeta } from "@/lib/mdl/parsers/list";
 import { getListDetails } from "@/lib/mdl/parsers/dramalist";
 import { MdlListSubtypeMeta, MdlListSubtype, MdlListType } from "@/lib/config";
+import { fetchViaPlaywright } from "@/lib/mdl/playwright";
+export const runtime = "nodejs";
 
 type ValidateResponse = NextResponse<{ valid: boolean }>;
 
@@ -15,7 +17,7 @@ async function handleUserList(
 > {
   const { slug } = MdlListSubtypeMeta[subtype];
 
-  const res = await fetch(`https://mydramalist.com/dramalist/${id}/${slug}`);
+  const res = await fetchViaPlaywright(`https://mydramalist.com/dramalist/${id}/${slug}`);
   if (res.status === 404) {
     return NextResponse.json(
       {
@@ -45,7 +47,7 @@ async function handleUserList(
 
 async function handleCustomList(id: string): Promise<ValidateResponse> {
   try {
-    const res = await fetch(`https://mydramalist.com/list/${id}`);
+    const res = await fetchViaPlaywright(`https://mydramalist.com/list/${id}`);
     if (res.status === 404) {
       return NextResponse.json(
         {

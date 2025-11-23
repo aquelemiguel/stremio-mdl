@@ -3,6 +3,7 @@ import * as cheerio from "cheerio";
 import { AnyNode } from "domhandler";
 import type { ContentType, MetaPreview } from "stremio-addon-sdk";
 import { searchCinemeta } from "../../cinemeta";
+import { fetchViaPlaywright } from "@/lib/mdl/playwright";
 
 export type MdlSimpleCustomListMeta = {
   type: "shows" | "people";
@@ -32,7 +33,7 @@ const typeMap: Record<string, ContentType> = {
 
 async function getPage(id: string, page: number): Promise<cheerio.CheerioAPI> {
   const url = `https://mydramalist.com/list/${id}?page=${page}`;
-  const res = await fetch(url);
+  const res = await fetchViaPlaywright(url);
   if (!res.ok) {
     throw new Error(`Failed to fetch: ${res.status}`);
   }
@@ -105,7 +106,7 @@ export async function getCatalogPage(
 export async function getSimpleListMeta(
   id: string
 ): Promise<MdlSimpleCustomListMeta> {
-  const res = await fetch(`https://mydramalist.com/list/${id}`);
+  const res = await fetchViaPlaywright(`https://mydramalist.com/list/${id}`);
   if (!res.ok) {
     throw new Error(`Failed to fetch: ${res.status}`);
   }
@@ -129,7 +130,7 @@ export async function getSimpleListMeta(
 }
 
 export async function getContentMeta(path: string): Promise<MdlContentMeta> {
-  const res = await fetch(`https://mydramalist.com${path}`);
+  const res = await fetchViaPlaywright(`https://mydramalist.com${path}`);
   if (!res.ok) {
     throw new Error(`Failed to fetch: ${res.status}`);
   }
